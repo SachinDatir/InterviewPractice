@@ -1,0 +1,73 @@
+// const groupAnagrams = (arr) => {
+//   let newArr = [];
+//   for (let i = 0; i < arr.length; i++) {
+//     for (let j = arr.length; j > 0; j--) {
+//       console.log(arr[i].split("").reverse().join(""));
+//       console.log(arr[j],">////")
+//       if (arr[i].split("").reverse().join("") === arr[j]) {
+//        newArr.push(arr[i])
+//       }
+//     }
+//   }
+
+//   console.log(newArr,">>>>>>>>>")
+
+// };
+
+// groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]);
+
+// // Expected output:
+// [["eat", "tea", "ate"], ["tan", "nat"], ["bat"]];
+
+const groupAnagrams = (arr) => {
+  const map = new Map();
+
+  for (const word of arr) {
+    const key = word.split("").sort().join("");
+
+    if (map.has(key)) {
+      map.get(key).push(word);
+    } else {
+      map.set(key, [word]);
+    }
+  }
+
+  return [...map.values()];
+};
+
+console.log(groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]));
+
+// console.log(groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]))
+
+const checkAnagramString = (str1, str2) => {
+  if (str1.length !== str2.length) {
+    return false;
+  }
+
+  let a = str1.split("").sort().join("")
+  let b = str2.split("").sort().join("")
+
+  return a === b
+};
+
+console.log(checkAnagramString("eat","tea"))
+
+
+console.log(">>>>>>>>>>")
+
+
+longestCommonPrefix=(arr)=>{
+    let prefix = arr[0]
+
+    for(let i =0;i<arr.length;i++){
+        prefix = prefix.substring(0,prefix.length-1)
+    }
+    if(prefix ==""){
+        return null
+    }
+
+    return prefix
+}
+console.log(longestCommonPrefix(["flower", "flow", "flight"]));
+
+console.log(longestCommonPrefix(["dog", "racecar", "car"]))
