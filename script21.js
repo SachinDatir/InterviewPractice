@@ -102,6 +102,7 @@ const addOneInLastElement = (arr) => {
 console.log(addOneInLastElement([1, 2, 3]));
 console.log(addOneInLastElement([9]));
 
+<<<<<<< HEAD
 let arr = [1, 2, 3, [4, 5, 6], [7, 8, [9, 10, 11], 12], [13, 14, 15]];
 
 const flatArr = (arr, depth) => {
@@ -119,3 +120,53 @@ console.log(flatArr(arr, 1));
 let newArr=  [{"id": 21, "name": "Gauva"}, {"id": 2, "name": "Strawberry"}]
 
 console.log(newArr[0].name)
+=======
+let name = undefined;
+
+if (name) {
+    console.log("Name exists");
+} else {
+    console.log("Name is empty");
+}
+
+let a = 10;
+
+{
+    let a = 20;
+    console.log(a);
+}
+
+console.log(a);
+
+console.log(1 + "2" + 3);
+console.log(1 + 2 + "3");
+
+console.log(Boolean(""));
+console.log(Boolean("false"));
+console.log(Boolean([]));
+console.log(Boolean({}));
+
+
+// Expression	Output	Reason
+// Boolean("")	false	Empty string
+// Boolean("false")	true	Non-empty string
+// Boolean([])	true	Array is an object
+// Boolean({})	true	Object is truthy
+// Boolean(false)	false	Boolean false
+// Boolean(0)	false	Zero
+// Boolean(null)	false	Null value
+// Boolean(undefined)	false	Undefined value
+// Boolean(NaN)	false	Invalid numeric result
+
+const products = [];
+
+if (products) {
+    console.log("Products are available");
+}
+
+// Even though the array is empty, the condition returns true.
+
+if (products.length > 0) {
+    console.log("Products are available");
+}
+>>>>>>> 5ed8972f0567de6c14144e537477171c7f2551c9
