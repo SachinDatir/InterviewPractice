@@ -102,7 +102,6 @@ const addOneInLastElement = (arr) => {
 console.log(addOneInLastElement([1, 2, 3]));
 console.log(addOneInLastElement([9]));
 
-<<<<<<< HEAD
 let arr = [1, 2, 3, [4, 5, 6], [7, 8, [9, 10, 11], 12], [13, 14, 15]];
 
 const flatArr = (arr, depth) => {
@@ -120,7 +119,7 @@ console.log(flatArr(arr, 1));
 let newArr=  [{"id": 21, "name": "Gauva"}, {"id": 2, "name": "Strawberry"}]
 
 console.log(newArr[0].name)
-=======
+
 let name = undefined;
 
 if (name) {
@@ -169,4 +168,3 @@ if (products) {
 if (products.length > 0) {
     console.log("Products are available");
 }
->>>>>>> 5ed8972f0567de6c14144e537477171c7f2551c9
