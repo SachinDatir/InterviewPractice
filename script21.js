@@ -44,33 +44,31 @@ const checkAnagramString = (str1, str2) => {
     return false;
   }
 
-  let a = str1.split("").sort().join("")
-  let b = str2.split("").sort().join("")
+  let a = str1.split("").sort().join("");
+  let b = str2.split("").sort().join("");
 
-  return a === b
+  return a === b;
 };
 
-console.log(checkAnagramString("eat","tea"))
+console.log(checkAnagramString("eat", "tea"));
 
+console.log(">>>>>>>>>>");
 
-console.log(">>>>>>>>>>")
+longestCommonPrefix = (arr) => {
+  let prefix = arr[0];
 
+  for (let i = 0; i < arr.length; i++) {
+    prefix = prefix.substring(0, prefix.length - 1);
+  }
+  if (prefix == "") {
+    return null;
+  }
 
-longestCommonPrefix=(arr)=>{
-    let prefix = arr[0]
-
-    for(let i =0;i<arr.length;i++){
-        prefix = prefix.substring(0,prefix.length-1)
-    }
-    if(prefix ==""){
-        return null
-    }
-
-    return prefix
-}
+  return prefix;
+};
 console.log(longestCommonPrefix(["flower", "flow", "flight"]));
 
-console.log(longestCommonPrefix(["dog", "racecar", "car"]))// //selection
+console.log(longestCommonPrefix(["dog", "racecar", "car"])); // //selection
 const replaceWithSymbol = (str) => {
   let result = "";
 
@@ -103,3 +101,21 @@ const addOneInLastElement = (arr) => {
 };
 console.log(addOneInLastElement([1, 2, 3]));
 console.log(addOneInLastElement([9]));
+
+let arr = [1, 2, 3, [4, 5, 6], [7, 8, [9, 10, 11], 12], [13, 14, 15]];
+
+const flatArr = (arr, depth) => {
+  if (depth == 0) {
+    return arr;
+  }
+
+  if (depth >= 1) {
+    return arr.flat(depth);
+  }
+};
+console.log(flatArr(arr, 0));
+console.log(flatArr(arr, 1)); 
+
+let newArr=  [{"id": 21, "name": "Gauva"}, {"id": 2, "name": "Strawberry"}]
+
+console.log(newArr[0].name)
