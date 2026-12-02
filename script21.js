@@ -39,7 +39,7 @@ console.log(groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]));
 
 // console.log(groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]))
 
-const checkAnagramString = (str1, str2) => {
+const  checkAnagramString = (str1, str2) => {
   if (str1.length !== str2.length) {
     return false;
   }
@@ -168,3 +168,32 @@ if (products) {
 if (products.length > 0) {
     console.log("Products are available");
 }
+
+
+// console.log(aa);
+// let aa = 100;
+
+
+let obj1 = { name: "John" };
+let obj2 = obj1;
+
+obj2.name = "David";
+
+console.log(obj1.name);
+console.log(obj2)
+console.log(obj1)
+console.log(obj1 === obj2);
+
+// When we assign one object variable to another, JavaScript copies the reference rather than creating a new object. 
+// Therefore, both variables refer to the same object, and modifications through either variable affect that object.
+let names = ["sachin"]
+let arr1 = names
+arr1[0] = "sachin tendulkar"
+console.log(names===arr1) 
+console.log(arr1==names) // 
+console.log(">>>>>>>>>>>")
+console.log(null == undefined) // return true because both are falsy values
+console.log(null === undefined) // return false because both are different types
+// The loose equality operator allows type coercion and follows special comparison rules,
+//  whereas the strict equality operator compares without type coercion. 
+// Objects and arrays are compared based on their identity rather than their contents.+9
