@@ -5,11 +5,11 @@ const obj1 = {
     }
 };
 
-const obj2 = { ...obj1 };
+const obj2 = obj1
 
 obj2.name = "David";
 obj2.address.city = "Mumbai";
-
+// everything is changed in obj1 as well because both obj1 and obj2 are pointing to the same object in memory.
 console.log(obj1.name);         // John
 console.log(obj1.address.city); // Mumbai
 console.log(obj1 === obj2);     // false
