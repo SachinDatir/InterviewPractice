@@ -1,51 +1,85 @@
 const decodeString = (encodedString) => {
-    let regex = /^(100|[1-9]?[0-9])$/
-    let result = "";
-    for (let i = 0; i < encodedString.length; i++) {
-       console.log(regex.test(encodedString[i]))
-      if(regex.test(encodedString[i])){
-  
-        let count = Number(encodedString[i]);
-        let char = encodedString[i-1];
-        
-        result += char.repeat(count)
-      }
-          
+  let regex = /^(100|[1-9]?[0-9])$/;
+  let result = "";
+  for (let i = 0; i < encodedString.length; i++) {
+    console.log(regex.test(encodedString[i]));
+    if (regex.test(encodedString[i])) {
+      let count = Number(encodedString[i]);
+      let char = encodedString[i - 1];
+
+      result += char.repeat(count);
     }
-    return result;
-}
+  }
+  return result;
+};
 console.log(decodeString("a3b12"));
-console.log(">....................")
+console.log(">....................");
 
 function mutliply(s) {
-
-    let result = "";
-    let i = 0;
-    let num = ""
-    let char = "";
-    while (i < s.length) {
-        if (/[a-zA-Z]/.test(s[i])) {
-            char = s[i]
-            i++
-        }
-        else {
-            while (Number(s[i])) {
-                num = num + s[i]
-                i++
-            }
-        }
-        for (let x = 0; x < Number(num); x++) {
-            result = result + char
-        }
-        num = ""
+  let result = "";
+  let i = 0;
+  let num = "";
+  let char = "";
+  while (i < s.length) {
+    if (/[a-zA-Z]/.test(s[i])) {
+      char = s[i];
+      i++;
+    } else {
+      while (Number(s[i])) {
+        num = num + s[i];
+        i++;
+      }
     }
-    
+    for (let x = 0; x < Number(num); x++) {
+      result = result + char;
+    }
+    num = "";
+  }
 
-   
-
-    console.log(char, num)
-    return result;
-
+  console.log(char, num);
+  return result;
 }
 
-console.log(mutliply("a4b12s"))
+console.log(mutliply("a4b12s"));
+console.log(".........next.............");
+const isValid = (str) => {
+  const stack = [];
+
+  const brackets = {
+    ")": "(",
+    "]": "[",
+    "}": "{",
+  };
+  for (const char of str) {
+    if (char === "(" || char === "[" || char === "{") {
+      stack.push(char);
+    } else {
+      console.log(brackets[char]);
+      if (stack.pop() !== brackets[char]) {
+        return false;
+      }
+    }
+  }
+  return stack.length === 0;
+};
+
+// console.log(isValid("((("));
+
+// console.log(isValid("{[()]}"));
+console.log(isValid("(]"));
+
+const flattenArray = (arr) => {
+  let newArr = [];
+  for (char of arr) {
+    if (!Array.isArray(char)) {
+      newArr.push(char);
+    } else {
+      newArr.push(...flattenArray(char));
+    }
+  }
+
+  return newArr;
+};
+console.log(flattenArray([1, [2, 3], [4, 5]]));
+
+console.log(flattenArray([1, [2, [3, [4, 5]]], 6]));
