@@ -83,3 +83,19 @@ const flattenArray = (arr) => {
 console.log(flattenArray([1, [2, 3], [4, 5]]));
 
 console.log(flattenArray([1, [2, [3, [4, 5]]], 6]));
+
+
+//find the missing character
+const firstMissingPositive = (arr, n) => {
+  let existing = new Set(arr);
+  
+
+  for (let i = 1; i <= arr.length + 1; i++) {
+    if (!existing.has(i)) {
+      return i
+        
+    }
+  }
+ 
+};
+console.log(firstMissingPositive([1, 2, 3, 4, 5]));
