@@ -41,19 +41,45 @@ function mutliply(s) {
 }
 
 console.log(mutliply("a4b12s"));
+console.log(".........next.............");
+const isValid = (str) => {
+  const stack = [];
 
-const deepArray = [1, [2, [3, [4]]]];
-
-function nestedArray(arr) {
-  let newArr = [];
-  for (let i = 0; i < arr.length; i++) {
-    if (!Array.isArray(arr[i])) {
-      newArr.push(arr[i]);
+  const brackets = {
+    ")": "(",
+    "]": "[",
+    "}": "{",
+  };
+  for (const char of str) {
+    if (char === "(" || char === "[" || char === "{") {
+      stack.push(char);
     } else {
-      newArr.push(...nestedArray(arr[i]));
+      console.log(brackets[char]);
+      if (stack.pop() !== brackets[char]) {
+        return false;
+      }
     }
   }
-  return newArr;
-}
+  return stack.length === 0;
+};
 
-console.log(nestedArray(deepArray));
+// console.log(isValid("((("));
+
+// console.log(isValid("{[()]}"));
+console.log(isValid("(]"));
+
+const flattenArray = (arr) => {
+  let newArr = [];
+  for (char of arr) {
+    if (!Array.isArray(char)) {
+      newArr.push(char);
+    } else {
+      newArr.push(...flattenArray(char));
+    }
+  }
+
+  return newArr;
+};
+console.log(flattenArray([1, [2, 3], [4, 5]]));
+
+console.log(flattenArray([1, [2, [3, [4, 5]]], 6]));
