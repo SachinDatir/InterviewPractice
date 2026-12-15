@@ -84,18 +84,32 @@ console.log(flattenArray([1, [2, 3], [4, 5]]));
 
 console.log(flattenArray([1, [2, [3, [4, 5]]], 6]));
 
-
 //find the missing character
 const firstMissingPositive = (arr, n) => {
   let existing = new Set(arr);
-  
 
   for (let i = 1; i <= arr.length + 1; i++) {
     if (!existing.has(i)) {
-      return i
-        
+      return i;
     }
   }
- 
 };
 console.log(firstMissingPositive([1, 2, 3, 4, 5]));
+
+console.log(">>>>>>>>>");
+const findIntersection = (obj1, obj2) => {
+  const result = {};
+  for (let values of Object.keys(obj1)) {
+   
+    if (Object.hasOwn(obj2, values) &&obj1[values] === obj2[values]) {
+      result[values] = obj1[values];
+    } 
+
+  }
+    return result;
+
+};
+const obj1 = { a: 1, b: 2, c: 3 };
+const obj2 = { a: 1, b: 5, c: 3, d: 4 };
+
+console.log(findIntersection(obj1, obj2));
